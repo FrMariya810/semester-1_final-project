@@ -1,0 +1,7 @@
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+v24.18.0
+11.16.0
+project
+2739c192f346642e1df6c023fd40aedf95d70f2b

@@ -1,0 +1,9 @@
+
+> dubl-rehearsal@1.0.0 build
+> npm run typecheck && node node_modules/vite/bin/vite.js build
+
+
+> dubl-rehearsal@1.0.0 typecheck
+> node node_modules/typescript/bin/tsc --noEmit
+
+src/main.ts(3,7): error TS2322: Type 'string' is not assignable to type 'number'.

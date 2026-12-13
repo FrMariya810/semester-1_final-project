@@ -1,0 +1,45 @@
+
+> dubl-rehearsal@1.0.0 check
+> npm run typecheck && npm run lint && npm run format:check && npm run build
+
+
+> dubl-rehearsal@1.0.0 typecheck
+> node node_modules/typescript/bin/tsc --noEmit
+
+
+> dubl-rehearsal@1.0.0 lint
+> npm run lint:js && npm run lint:css
+
+
+> dubl-rehearsal@1.0.0 lint:js
+> node node_modules/eslint/bin/eslint.js . --max-warnings=0
+
+
+> dubl-rehearsal@1.0.0 lint:css
+> node node_modules/stylelint/bin/stylelint.mjs "**/*.css" --max-warnings=0
+
+
+> dubl-rehearsal@1.0.0 format:check
+> node node_modules/prettier/bin/prettier.cjs --check "**/*.{js,mjs,cjs,ts,css,html,json,yml,yaml}"
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> dubl-rehearsal@1.0.0 build
+> npm run typecheck && node node_modules/vite/bin/vite.js build
+
+
+> dubl-rehearsal@1.0.0 typecheck
+> node node_modules/typescript/bin/tsc --noEmit
+
+vite v8.3.1 building client environment for production...
+transforming...
+✓ 16 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                        5.68 kB │ gzip: 1.88 kB
+dist/assets/rehearsal-DUTCICna.webp  127.65 kB
+dist/assets/index-BZ1-VxPt.css         4.55 kB │ gzip: 1.57 kB
+dist/assets/index-1kiWj0XB.js         14.83 kB │ gzip: 5.65 kB
+
+✓ built in 462ms
