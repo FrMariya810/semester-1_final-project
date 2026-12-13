@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Дубль — страница проекта</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="wordmark" href="#top">дубль<span aria-hidden="true">.</span></a>
+        <nav class="site-header__nav" aria-label="Навигация">
+          <a href="#start">Запуск</a>
+          <a href="https://github.com/FrMariya810/semester-1_final-project"
+            >GitHub
+            <svg
+              aria-hidden="true"
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M3 13 13 3 M3 3h10v10" /></svg
+          ></a>
+        </nav>
+      </div>
+    </header>
+    <main id="top">
+      <section class="hero" aria-labelledby="title">
+        <div>
+          <p class="hero__label">Учебный проект</p>
+          <h1 id="title">Музыкальная репетиционная</h1>
+          <p class="hero__text">
+            «Дубль» помогает найти комнату для группы, сольной репетиции или вокала. Сравните
+            оснащение, выберите количество часов и оформите заявку.
+          </p>
+          <a class="button" href="https://github.com/FrMariya810/semester-1_final-project"
+            >Открыть репозиторий
+            <svg
+              aria-hidden="true"
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M3 13 13 3 M3 3h10v10" /></svg
+          ></a>
+        </div>
+        <div class="screens">
+          <a
+            class="screens__desktop"
+            href="desktop.png"
+            aria-label="Открыть скриншот для компьютера в полном размере"
+          >
+            <img
+              src="desktop.png"
+              alt="Каталог комнат и форма бронирования на компьютере"
+              width="1280"
+              height="1060"
+            />
+          </a>
+          <a
+            class="screens__mobile"
+            href="mobile.png"
+            aria-label="Открыть скриншот для телефона в полном размере"
+          >
+            <img src="mobile.png" alt="Мобильный вид каталога Дубля" width="360" height="920" />
+          </a>
+        </div>
+      </section>
+      <section class="start" id="start" aria-labelledby="start-title">
+        <div>
+          <h2 id="start-title">Локальный запуск</h2>
+          <p>
+            Установите Node.js 22.22.2. Скачайте проект из репозитория, распакуйте архив и выполните
+            команды в корневой папке проекта.
+          </p>
+          <p>После запуска откройте <a href="http://localhost:3000">localhost:3000</a>.</p>
+        </div>
+        <pre><code>npm ci
+npm run build
+npm start</code></pre>
+      </section>
+    </main>
+  </body>
+</html>
