@@ -2,14 +2,131 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Старт семестрового проекта</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Дубль — музыкальная репетиционная</title>
+    <link rel="icon" href="data:," />
   </head>
   <body>
-    <main>
-      <h1>Стартовый проект</h1>
-      <p id="startup-status">Модуль TypeScript ещё не подключён.</p>
-      <p>Задание и требования находятся в README.md.</p>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="wordmark" href="#top">дубль<span aria-hidden="true">.</span></a>
+        <nav class="site-header__nav" aria-label="Разделы страницы">
+          <a href="#catalog-title">Комнаты</a>
+          <a href="#history-title">Заявки</a>
+        </nav>
+      </div>
+    </header>
+    <section class="hero" id="top" aria-labelledby="intro-title">
+      <div class="hero__inner">
+        <div>
+          <h1 id="intro-title">Комната для вашей репетиции</h1>
+          <p class="hero__text">
+            Сравните оснащение комнат и забронируйте свободные часовые слоты для группы, соло или
+            вокала.
+          </p>
+          <a class="hero__link" href="#catalog-title"
+            >К списку комнат <span aria-hidden="true">↓</span></a
+          >
+        </div>
+        <figure class="hero__picture">
+          <img
+            class="hero__art"
+            src="/src/assets/rehearsal.webp"
+            alt="Репетиционная комната с ударной установкой и гитарными усилителями"
+            width="1440"
+            height="960"
+          />
+        </figure>
+      </div>
+    </section>
+    <main class="layout">
+      <section class="catalog" aria-labelledby="catalog-title">
+        <div class="section-bar">
+          <h2 id="catalog-title">Репетиционные комнаты</h2>
+          <button type="button" id="refresh">Обновить данные</button>
+        </div>
+        <div class="filters">
+          <label
+            >Поиск по названию <input id="search" type="search" placeholder="Например, Пульс"
+          /></label>
+          <label
+            >Категория
+            <select id="category">
+              <option value="">Все категории</option>
+            </select>
+          </label>
+        </div>
+        <p
+          class="catalog__status"
+          id="catalog-status"
+          role="status"
+          data-testid="catalog-status"
+        ></p>
+        <button type="button" id="reset-filters" hidden>Сбросить фильтры</button>
+        <div id="items" class="catalog__grid" data-testid="catalog"></div>
+      </section>
+
+      <div class="sidebar">
+        <section class="panel panel--details" aria-labelledby="details-title">
+          <h2 id="details-title">Выбранная комната</h2>
+          <p id="details" aria-live="polite">Выберите комнату в каталоге.</p>
+        </section>
+        <section class="panel" aria-labelledby="booking-title">
+          <h2 id="booking-title">Бронирование</h2>
+          <p id="form-item">Комната пока не выбрана.</p>
+          <form id="booking-form" novalidate data-testid="booking-form">
+            <fieldset id="booking-fields">
+              <label for="name">Имя</label>
+              <input id="name" name="name" required aria-describedby="name-error" />
+              <span class="field-error" id="name-error"></span>
+              <label for="email">Email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                aria-describedby="email-error"
+                placeholder="name@example.test"
+              />
+              <span class="field-error" id="email-error"></span>
+              <label for="quantity">Количество часовых слотов</label>
+              <input
+                id="quantity"
+                name="quantity"
+                type="text"
+                inputmode="numeric"
+                value="1"
+                required
+                aria-describedby="quantity-error"
+              />
+              <span class="field-error" id="quantity-error"></span>
+              <label for="comment">Комментарий (необязательно)</label>
+              <textarea
+                id="comment"
+                name="comment"
+                rows="2"
+                aria-describedby="comment-error"
+              ></textarea>
+              <span class="field-error" id="comment-error"></span>
+              <button id="submit-booking" class="button--primary" type="submit">
+                Забронировать
+              </button>
+              <div class="form-actions">
+                <button id="save-draft" type="button">Сохранить черновик</button>
+                <button id="clear-form" type="button">Очистить форму</button>
+              </div>
+            </fieldset>
+          </form>
+          <p id="form-status" role="status" data-testid="form-status"></p>
+          <p id="storage-status" role="status"></p>
+        </section>
+      </div>
+
+      <section class="panel history" aria-labelledby="history-title">
+        <h2 id="history-title">Общие заявки</h2>
+        <p id="history-status" role="status"></p>
+        <ul id="bookings" class="history__list" data-testid="booking-list"></ul>
+      </section>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>
