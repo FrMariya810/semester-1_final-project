@@ -89,7 +89,8 @@ function renderCatalog(): void {
   const query = search.value.trim().toLocaleLowerCase('ru')
   const visible = (items ?? []).filter(
     (item) =>
-      item.title.toLocaleLowerCase('ru').includes(query) &&
+      (item.title.toLocaleLowerCase('ru').includes(query) ||
+        item.description.toLocaleLowerCase('ru').includes(query)) &&
       (!category.value || item.category === category.value),
   )
   catalog.replaceChildren(
@@ -105,7 +106,7 @@ function renderCatalog(): void {
       : visible.length
         ? `Найдено комнат: ${visible.length} из ${items?.length}.`
         : items
-          ? 'Ничего не найдено. Попробуйте сбросить фильтры.'
+          ? `Найдено комнат: ${visible.length}. Попробуйте сбросить фильтры.`
           : ''
   catalogStatus.textContent = [loading ? 'Загружаем каталог…' : '', catalogError, message]
     .filter(Boolean)
