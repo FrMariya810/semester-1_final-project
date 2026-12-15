@@ -207,6 +207,7 @@ async function book(): Promise<void> {
     const saved = await createBooking(input)
     bookings = [saved, ...(bookings ?? []).filter((booking) => booking.id !== saved.id)]
     form.reset()
+    updateCommentCount()
     draftStorage.clear(showStorage)
     formStatus.textContent = 'Заявка сохранена. Обновляем данные…'
     if (await refresh()) formStatus.textContent = 'Заявка сохранена.'
@@ -252,6 +253,11 @@ async function cancel(id: string): Promise<void> {
   }
 }
 
+const commentCount = get('comment-count', HTMLElement)
+function updateCommentCount(): void {
+  commentCount.textContent = String(inputs.comment.value.length)
+}
+inputs.comment.addEventListener('input', updateCommentCount)
 const draft = draftStorage.load(showStorage)
 if (draft) {
   itemId = draft.itemId
@@ -261,6 +267,7 @@ if (draft) {
   inputs.comment.value = draft.comment
   formStatus.textContent = 'Черновик восстановлен. Слоты проверяются при отправке.'
 }
+updateCommentCount()
 const filters = filterStorage.load(showStorage)
 if (filters) {
   search.value = filters.query
@@ -323,6 +330,7 @@ get('save-draft', HTMLButtonElement).addEventListener('click', () => {
 })
 get('clear-form', HTMLButtonElement).addEventListener('click', () => {
   form.reset()
+  updateCommentCount()
   itemId = null
   showErrors()
   storageStatus.textContent = ''
