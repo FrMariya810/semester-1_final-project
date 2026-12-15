@@ -2,7 +2,7 @@ import { categories } from '../models/types.ts'
 import type { AvailableItem } from '../models/types.ts'
 import styles from './item-card.css?inline'
 
-export const itemSelectEvent = 'item-select'
+export const itemSelectEvent = 'defense-select'
 
 export class ItemCard extends HTMLElement {
   private readonly root = this.attachShadow({ mode: 'open' })
