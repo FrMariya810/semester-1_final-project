@@ -18,4 +18,4 @@ function isDraft(value: unknown): value is Draft {
     typeof value.comment === 'string'
   )
 }
-export const draftStorage = browserData('localStorage', 'dubl.draft.v1', 'черновик', isDraft)
+export const draftStorage = browserData('localStorage', 'dubl.draft.v1:defense', 'черновик', isDraft)
