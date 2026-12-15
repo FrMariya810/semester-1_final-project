@@ -3,7 +3,7 @@ import { ItemCard, itemSelectEvent } from '../components/item-card.ts'
 import { validateForm } from '../domain/form.ts'
 import { isCategory, isRecord } from '../domain/validation.ts'
 import { categories } from '../models/types.ts'
-import type { AvailableItem, Booking } from '../models/types.ts'
+import type { AvailableItem, Booking, BookingStatus } from '../models/types.ts'
 import { draftStorage } from '../storage/draft.ts'
 import { filterStorage } from '../storage/filters.ts'
 
@@ -115,6 +115,10 @@ function renderCatalog(): void {
   renderSelection()
 }
 
+function statusLabel(status: BookingStatus): string {
+  return status === 'active' ? 'Действует' : 'Отменена'
+}
+
 function renderHistory(): void {
   const date = new Intl.DateTimeFormat('ru', {
     dateStyle: 'short',
@@ -127,7 +131,7 @@ function renderHistory(): void {
       const title = document.createElement('h3')
       title.textContent = items?.find((item) => item.id === booking.itemId)?.title ?? booking.itemId
       const info = document.createElement('p')
-      info.textContent = `${booking.name} · слотов: ${booking.quantity} · ${booking.status === 'active' ? 'Активна' : 'Отменена'} · ${date.format(new Date(booking.createdAt))}`
+      info.textContent = `${booking.name} · слотов: ${booking.quantity} · ${statusLabel(booking.status)} · ${date.format(new Date(booking.createdAt))}`
       row.append(title, info)
       if (booking.comment) {
         const comment = document.createElement('p')
