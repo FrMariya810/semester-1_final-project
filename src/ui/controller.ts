@@ -3,7 +3,7 @@ import { ItemCard, itemSelectEvent } from '../components/item-card.ts'
 import { validateForm } from '../domain/form.ts'
 import { isCategory, isRecord } from '../domain/validation.ts'
 import { categories } from '../models/types.ts'
-import type { AvailableItem, Booking, BookingStatus } from '../models/types.ts'
+import type { AvailableItem, Booking } from '../models/types.ts'
 import { draftStorage } from '../storage/draft.ts'
 import { filterStorage } from '../storage/filters.ts'
 
@@ -89,8 +89,7 @@ function renderCatalog(): void {
   const query = search.value.trim().toLocaleLowerCase('ru')
   const visible = (items ?? []).filter(
     (item) =>
-      (item.title.toLocaleLowerCase('ru').includes(query) ||
-        item.description.toLocaleLowerCase('ru').includes(query)) &&
+      item.title.toLocaleLowerCase('ru').includes(query) &&
       (!category.value || item.category === category.value),
   )
   catalog.replaceChildren(
@@ -106,17 +105,13 @@ function renderCatalog(): void {
       : visible.length
         ? `Найдено комнат: ${visible.length} из ${items?.length}.`
         : items
-          ? `Найдено комнат: ${visible.length}. Попробуйте сбросить фильтры.`
+          ? 'Ничего не найдено. Попробуйте сбросить фильтры.'
           : ''
   catalogStatus.textContent = [loading ? 'Загружаем каталог…' : '', catalogError, message]
     .filter(Boolean)
     .join(' ')
   resetFilters.hidden = !search.value && !category.value
   renderSelection()
-}
-
-function statusLabel(status: BookingStatus): string {
-  return status === 'active' ? 'Действует' : 'Отменена'
 }
 
 function renderHistory(): void {
@@ -131,7 +126,7 @@ function renderHistory(): void {
       const title = document.createElement('h3')
       title.textContent = items?.find((item) => item.id === booking.itemId)?.title ?? booking.itemId
       const info = document.createElement('p')
-      info.textContent = `${booking.name} · слотов: ${booking.quantity} · ${statusLabel(booking.status)} · ${date.format(new Date(booking.createdAt))}`
+      info.textContent = `${booking.name} · слотов: ${booking.quantity} · ${booking.status === 'active' ? 'Активна' : 'Отменена'} · ${date.format(new Date(booking.createdAt))}`
       row.append(title, info)
       if (booking.comment) {
         const comment = document.createElement('p')
@@ -211,7 +206,6 @@ async function book(): Promise<void> {
     const saved = await createBooking(input)
     bookings = [saved, ...(bookings ?? []).filter((booking) => booking.id !== saved.id)]
     form.reset()
-    updateCommentCount()
     draftStorage.clear(showStorage)
     formStatus.textContent = 'Заявка сохранена. Обновляем данные…'
     if (await refresh()) formStatus.textContent = 'Заявка сохранена.'
@@ -257,11 +251,6 @@ async function cancel(id: string): Promise<void> {
   }
 }
 
-const commentCount = get('comment-count', HTMLElement)
-function updateCommentCount(): void {
-  commentCount.textContent = String(inputs.comment.value.length)
-}
-inputs.comment.addEventListener('input', updateCommentCount)
 const draft = draftStorage.load(showStorage)
 if (draft) {
   itemId = draft.itemId
@@ -271,7 +260,6 @@ if (draft) {
   inputs.comment.value = draft.comment
   formStatus.textContent = 'Черновик восстановлен. Слоты проверяются при отправке.'
 }
-updateCommentCount()
 const filters = filterStorage.load(showStorage)
 if (filters) {
   search.value = filters.query
@@ -334,7 +322,6 @@ get('save-draft', HTMLButtonElement).addEventListener('click', () => {
 })
 get('clear-form', HTMLButtonElement).addEventListener('click', () => {
   form.reset()
-  updateCommentCount()
   itemId = null
   showErrors()
   storageStatus.textContent = ''

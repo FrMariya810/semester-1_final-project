@@ -357,23 +357,8 @@ button:hover:enabled {
   }
 }
 
-@media (width <= 480px) {
-  .form-actions {
-    flex-direction: column-reverse;
-    align-items: stretch;
-    gap: 12px;
-    margin-top: calc(12px - var(--space-1));
-  }
-
-  #submit-booking,
-  .form-actions button {
-    width: 100%;
-  }
-}
-
 @media (width <= 410px) {
   .filters {
     grid-template-columns: minmax(0, 1fr);
   }
 }
-

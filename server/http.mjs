@@ -70,12 +70,7 @@ async function handleApi(request, response, path) {
     } catch {
       return fail(response, 400, 'INVALID_JSON', 'Тело запроса не разбирается как JSON.')
     }
-    if (request.method === 'POST') {
-      input = parseBookingInput(body)
-      if (input && input.quantity > 3) {
-        return fail(response, 400, 'VALIDATION_ERROR', 'Укажите целое количество от 1 до 3.')
-      }
-    }
+    if (request.method === 'POST') input = parseBookingInput(body)
     if (request.method === 'POST' ? !input : !isCancellation(body)) {
       return fail(response, 400, 'VALIDATION_ERROR', 'Проверьте поля и типы запроса.')
     }
